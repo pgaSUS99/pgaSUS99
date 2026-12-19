@@ -100,7 +100,7 @@ looking. Then I write the fix and send it upstream.
   </picture>
   &nbsp;
   <a href="https://git.io/streak-stats">
-    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" alt="Dev quote" width="47%">
+    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&quote=Struggle%2C+squirm+and+fight.+That+is+the+only+sword+with+which+you+can+hold+death+at+bay.&author=Skull+Knight+%E2%80%94+Berserk&quoteColor=f2ead8&authorColor=c1121f&backgroundColor=0b0b0b&symbolColor=c1121f" alt="Dev quote" width="47%">
   </a>
 </p>
 
