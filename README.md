@@ -71,9 +71,9 @@ looking. Then I write the fix and send it upstream.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=pgaSUS99&show_icons=true&bg_color=0,0b0b0b,8b0f16&title_color=f2ead8&text_color=f2ead8&icon_color=c1121f&border_color=5a0a10&rank_icon=github&hide_border=true&custom_title=THE+BLACK+SWORD%E2%80%99S+STATS">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=pgaSUS99&show_icons=true&bg_color=0,f2ecdf,e5dcc8&title_color=8b0f16&text_color=1a1613&icon_color=8b0f16&border_color=c9b898&rank_icon=github&hide_border=true&custom_title=THE+BLACK+SWORD%E2%80%99S+STATS">
-    <img src="https://github-readme-stats.vercel.app/api?username=pgaSUS99&show_icons=true&bg_color=0,0b0b0b,8b0f16&title_color=f2ead8&text_color=f2ead8&icon_color=c1121f&border_color=5a0a10&rank_icon=github&hide_border=true&custom_title=THE+BLACK+SWORD%E2%80%99S+STATS" alt="GitHub stats" width="47%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=pgaSUS99&show_icons=true&bg_color=0%2C0b0b0b%2C8b0f16&title_color=f2ead8&text_color=f2ead8&icon_color=c1121f&border_color=5a0a10&rank_icon=github&hide_border=true&custom_title=THE+BLACK+SWORD%E2%80%99S+STATS">
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=pgaSUS99&show_icons=true&bg_color=0%2Cf2ecdf%2Ce5dcc8&title_color=8b0f16&text_color=1a1613&icon_color=8b0f16&border_color=c9b898&rank_icon=github&hide_border=true&custom_title=THE+BLACK+SWORD%E2%80%99S+STATS">
+    <img src="https://github-readme-stats.vercel.app/api?username=pgaSUS99&show_icons=true&bg_color=0%2C0b0b0b%2C8b0f16&title_color=f2ead8&text_color=f2ead8&icon_color=c1121f&border_color=5a0a10&rank_icon=github&hide_border=true&custom_title=THE+BLACK+SWORD%E2%80%99S+STATS" alt="GitHub stats" width="47%">
   </picture>
   &nbsp;
   <picture>
@@ -85,9 +85,9 @@ looking. Then I write the fix and send it upstream.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=pgaSUS99&layout=compact&bg_color=0,0b0b0b,8b0f16&title_color=f2ead8&text_color=f2ead8&border_color=5a0a10&hide_border=true&langs_count=8&custom_title=THE+SCABBARD">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=pgaSUS99&layout=compact&bg_color=0,f2ecdf,e5dcc8&title_color=8b0f16&text_color=1a1613&border_color=c9b898&hide_border=true&langs_count=8&custom_title=THE+SCABBARD">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=pgaSUS99&layout=compact&bg_color=0,0b0b0b,8b0f16&title_color=f2ead8&text_color=f2ead8&border_color=5a0a10&hide_border=true&langs_count=8&custom_title=THE+SCABBARD" alt="Top languages" width="60%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=pgaSUS99&layout=compact&bg_color=0%2C0b0b0b%2C8b0f16&title_color=f2ead8&text_color=f2ead8&border_color=5a0a10&hide_border=true&langs_count=8&custom_title=THE+SCABBARD">
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=pgaSUS99&layout=compact&bg_color=0%2Cf2ecdf%2Ce5dcc8&title_color=8b0f16&text_color=1a1613&border_color=c9b898&hide_border=true&langs_count=8&custom_title=THE+SCABBARD">
+    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=pgaSUS99&layout=compact&bg_color=0%2C0b0b0b%2C8b0f16&title_color=f2ead8&text_color=f2ead8&border_color=5a0a10&hide_border=true&langs_count=8&custom_title=THE+SCABBARD" alt="Top languages" width="60%">
   </picture>
 </p>
 
