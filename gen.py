@@ -197,7 +197,7 @@ def banner(theme):
         for i, ch in enumerate("独行道"))
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-labelledby="title">
-<title id="title">Dahmani Toumi (pegaSUS), vulnerability researcher</title>
+<title id="title">Dahmani Toumi (pegaSUS)</title>
 <!-- drawn by gen.py, seed {SEED}. theme: {theme} -->
 <style>{style(glen)}
 </style>
@@ -222,10 +222,9 @@ def banner(theme):
 {seal_group(p, 284, 206)}
 
 <g class="fade">
-  <text x="360" y="106" class="mono" font-size="12.5" letter-spacing="3.4" fill="{p['ink3']}">VULNERABILITY RESEARCH<tspan class="jp" letter-spacing="2" dx="14">脆弱性研究</tspan></text>
-  <text x="357" y="173" class="serif" font-size="62" letter-spacing="0.4" fill="{p['ink']}">Dahmani Toumi</text>
-  <text x="360" y="212" class="serif" font-size="23" fill="{p['ink2']}"><tspan font-style="italic">pegaSUS</tspan><tspan dx="10" fill="{p['ink3']}">·</tspan><tspan class="jp" dx="10" font-size="20">天馬</tspan></text>
-  <path d="{brush_rule(360, 240, 390, 3.2)}" fill="{p['ink']}" opacity="0.8" filter="url(#rough)"/>
+  <text x="357" y="146" class="serif" font-size="62" letter-spacing="0.4" fill="{p['ink']}">Dahmani Toumi</text>
+  <text x="360" y="185" class="serif" font-size="23" fill="{p['ink2']}"><tspan font-style="italic">pegaSUS</tspan><tspan dx="10" fill="{p['ink3']}">·</tspan><tspan class="jp" dx="10" font-size="20">天馬</tspan></text>
+  <path d="{brush_rule(360, 214, 390, 3.2)}" fill="{p['ink']}" opacity="0.8" filter="url(#rough)"/>
 </g>
 
 <g class="fade">
