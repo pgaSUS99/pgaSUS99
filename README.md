@@ -35,8 +35,8 @@
   </picture>
 </p>
 
-> **"Struggle, squirm and fight. That is the only sword with which you can hold death at bay."**
-> — Skull Knight, *Berserk*
+> **"This sword is the proof that I ever lived."**
+> — Guts, *Berserk*
 
 I look for what the parser forgot: the sibling check that never got written, the same input
 accepted by one port and rejected by the others, the arithmetic that wraps where nobody is

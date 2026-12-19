@@ -27,8 +27,7 @@
     <path d="M100,0 L109,30 L124,21 L111,57 L111,119 L163,61 L142,33 L151,24 L186,61 L119,139 L190,219 L100,320 L10,219 L81,139 L14,61 L49,24 L58,33 L37,61 L89,119 L89,57 L76,21 L91,30 Z M89,169 L36,219 L89,277 Z M111,169 L164,219 L111,277 Z" fill="#8b0f16" fill-rule="evenodd"/>
   </g>
   <text x="268" y="146" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" letter-spacing="1" fill="#1a1613">pegaSUS</text>
-  <text x="272" y="196" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="7.5" fill="#8b0f16">VULNERABILITY RESEARCHER</text>
-  <text x="272" y="240" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="17.5" fill="#5c5546">Maybe watching a random anime or learning some infosec shenanigan</text>
+  <text x="272" y="206" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="7.5" fill="#8b0f16">VULNERABILITY RESEARCHER</text>
   <rect x="0" y="276" width="1280" height="1.6" fill="url(#rule)"/>
   <circle cx="272" cy="277" r="4.5" fill="url(#dot)"/>
   <circle cx="272" cy="277" r="1.8" fill="#8b0f16"/>
