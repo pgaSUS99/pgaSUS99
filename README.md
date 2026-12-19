@@ -91,6 +91,19 @@ looking. Then I write the fix and send it upstream.
   </picture>
 </p>
 
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=pgaSUS99&repo=PoC-CVE-2025-52913&bg_color=0%2C0b0b0b%2C8b0f16&title_color=f2ead8&text_color=f2ead8&icon_color=c1121f&border_color=5a0a10&hide_border=true">
+    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=pgaSUS99&repo=PoC-CVE-2025-52913&bg_color=0%2Cf2ecdf%2Ce5dcc8&title_color=8b0f16&text_color=1a1613&icon_color=8b0f16&border_color=c9b898&hide_border=true">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=pgaSUS99&repo=PoC-CVE-2025-52913&bg_color=0%2C0b0b0b%2C8b0f16&title_color=f2ead8&text_color=f2ead8&icon_color=c1121f&border_color=5a0a10&hide_border=true" alt="PoC-CVE-2025-52913" width="47%">
+  </picture>
+  &nbsp;
+  <a href="https://git.io/streak-stats">
+    <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark" alt="Dev quote" width="47%">
+  </a>
+</p>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
