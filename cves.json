@@ -1,0 +1,115 @@
+[
+  {
+    "id": "CVE-2025-52913",
+    "published": "2025-08-08",
+    "target": "Mitel MiCollab",
+    "component": "NuPoint Unified Messaging",
+    "finding": "Path traversal",
+    "access": "unauthenticated",
+    "cvss": 9.8, "cvss_version": "3.1", "severity": "critical", "score_source": "NVD",
+    "affected": "≤ 9.8 SP2 (9.8.2.12)",
+    "fixed": "9.8 SP3 (9.8.3.1) · 10.0 (10.0.0.26)",
+    "poc": "https://github.com/pgaSUS99/PoC-CVE-2025-52913"
+  },
+  {
+    "id": "CVE-2026-40797",
+    "published": "2026-05-05",
+    "target": "WebinarIgnition",
+    "component": "WordPress plugin",
+    "finding": "Blind SQL injection",
+    "access": "unauthenticated",
+    "cvss": 9.3, "cvss_version": "3.1", "severity": "critical",
+    "affected": "≤ 4.08.253",
+    "fixed": "after 4.08.253"
+  },
+  {
+    "id": "CVE-2026-39533",
+    "published": "2026-06-15",
+    "target": "AWP Classifieds",
+    "component": "WordPress plugin",
+    "finding": "Broken access control",
+    "access": "unauthenticated",
+    "cvss": 7.5, "cvss_version": "3.1", "severity": "high",
+    "affected": "≤ 4.4.4",
+    "fixed": "4.4.5"
+  },
+  {
+    "id": "CVE-2026-40767",
+    "published": "2026-06-15",
+    "target": "wpForo Forum",
+    "component": "WordPress plugin",
+    "finding": "Broken access control",
+    "access": "unauthenticated",
+    "cvss": 7.5, "cvss_version": "3.1", "severity": "high",
+    "affected": "< 3.0.2",
+    "fixed": "3.0.2"
+  },
+  {
+    "id": "CVE-2026-27535",
+    "published": "2026-08-13",
+    "target": "Solace Extra",
+    "component": "WordPress plugin",
+    "finding": "Broken access control",
+    "access": "subscriber",
+    "cvss": 7.1, "cvss_version": "3.1", "severity": "high",
+    "affected": "≤ 1.6.0",
+    "fixed": "1.6.1"
+  },
+  {
+    "id": "CVE-2026-62035",
+    "published": "2026-10-10",
+    "target": "Upcasted AWS S3",
+    "component": "WordPress plugin",
+    "finding": "Broken access control",
+    "access": "subscriber",
+    "cvss": 6.3, "cvss_version": "3.1", "severity": "medium",
+    "affected": "≤ 3.1.0",
+    "fixed": "none listed"
+  },
+  {
+    "id": "CVE-2026-118513",
+    "published": "2026-11-04",
+    "target": "Symfony",
+    "component": "X509Authenticator",
+    "finding": "X.509 auth bypass",
+    "access": "DN injection · trusted-CA cert",
+    "cvss": 7.7, "cvss_version": "4.0", "severity": "high",
+    "affected": "< 5.4.56 · 6.x < 6.4.50 · 7.x < 7.4.23 · 8.x < 8.1.11",
+    "fixed": "5.4.56 · 6.4.50 · 7.4.23 · 8.1.11",
+    "shared": true
+  },
+  {
+    "id": "CVE-2026-124314",
+    "published": "2026-11-07",
+    "target": "Frappe ERPNext",
+    "component": "CRM · get_open_activities",
+    "finding": "Missing authorization",
+    "access": "any logged-in user",
+    "cvss": 7.1, "cvss_version": "4.0", "severity": "high",
+    "affected": "< 15.121.4 · 16.x < 16.36.0",
+    "fixed": "15.121.4 · 16.36.0",
+    "shared": true
+  },
+  {
+    "id": "CVE-2026-134387",
+    "published": "2026-11-21",
+    "target": "Frappe ERPNext",
+    "component": "Accounts · dashboard chart",
+    "finding": "Missing authorization",
+    "access": "any logged-in user",
+    "cvss": 5.3, "cvss_version": "4.0", "severity": "medium",
+    "affected": "12.0.0 – < 15.121.4 · 16.x < 16.36.0",
+    "fixed": "15.121.4 · 16.36.0"
+  },
+  {
+    "id": "CVE-2026-134395",
+    "published": "2026-11-21",
+    "target": "Frappe ERPNext",
+    "component": "Accounts · bank transactions",
+    "finding": "Missing authorization",
+    "access": "logged-in, operational role",
+    "cvss": 5.3, "cvss_version": "4.0", "severity": "medium",
+    "affected": "13.0.0 – < 15.122.0 · 16.x < 16.50.0",
+    "fixed": "15.122.0 · 16.50.0"
+  }
+]
