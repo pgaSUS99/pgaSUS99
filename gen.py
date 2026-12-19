@@ -179,7 +179,7 @@ def seal_group(p, x, y, size=1.0, rotate=-4):
   </g>"""
 
 
-def banner(theme, tally):
+def banner(theme):
     p = PALETTES[theme]
     body, guide, glen, streaks = enso()
     streak_svg = "\n      ".join(
@@ -192,13 +192,12 @@ def banner(theme, tally):
   <circle cx="180" cy="150" r="100" fill="{p['red']}" opacity="0.26" filter="url(#glow)"/>
   <circle cx="180" cy="150" r="86" fill="#060505"/>"""
 
-    sev = tally["severity"]
     vertical = "".join(
         f'<text x="951" y="{78 + i * 27}" text-anchor="middle" class="jp" font-size="19" fill="{p["ink3"]}">{ch}</text>'
         for i, ch in enumerate("独行道"))
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" width="1000" height="300" role="img" aria-labelledby="title">
-<title id="title">Dahmani Toumi (pegaSUS), vulnerability researcher. {tally['total']} CVEs.</title>
+<title id="title">Dahmani Toumi (pegaSUS), vulnerability researcher</title>
 <!-- drawn by gen.py, seed {SEED}. theme: {theme} -->
 <style>{style(glen)}
 </style>
@@ -223,11 +222,10 @@ def banner(theme, tally):
 {seal_group(p, 284, 206)}
 
 <g class="fade">
-  <text x="360" y="94" class="mono" font-size="12.5" letter-spacing="3.4" fill="{p['ink3']}">VULNERABILITY RESEARCH<tspan class="jp" letter-spacing="2" dx="14">脆弱性研究</tspan></text>
-  <text x="357" y="160" class="serif" font-size="62" letter-spacing="0.4" fill="{p['ink']}">Dahmani Toumi</text>
-  <text x="360" y="199" class="serif" font-size="23" fill="{p['ink2']}"><tspan font-style="italic">pegaSUS</tspan><tspan dx="10" fill="{p['ink3']}">·</tspan><tspan class="jp" dx="10" font-size="20">天馬</tspan></text>
-  <path d="{brush_rule(360, 226, 390, 3.2)}" fill="{p['ink']}" opacity="0.8" filter="url(#rough)"/>
-  <text x="360" y="259" class="mono" font-size="13" fill="{p['ink2']}"><tspan fill="{p['ink']}" font-weight="600">{tally['total']} CVEs</tspan><tspan dx="12" fill="{p['ink3']}">—</tspan><tspan dx="12" fill="{p['red']}" font-weight="600">{sev.get('critical', 0)} critical</tspan> · {sev.get('high', 0)} high · {sev.get('medium', 0)} medium{f" · {sev['low']} low" if sev.get('low') else ''}</text>
+  <text x="360" y="106" class="mono" font-size="12.5" letter-spacing="3.4" fill="{p['ink3']}">VULNERABILITY RESEARCH<tspan class="jp" letter-spacing="2" dx="14">脆弱性研究</tspan></text>
+  <text x="357" y="173" class="serif" font-size="62" letter-spacing="0.4" fill="{p['ink']}">Dahmani Toumi</text>
+  <text x="360" y="212" class="serif" font-size="23" fill="{p['ink2']}"><tspan font-style="italic">pegaSUS</tspan><tspan dx="10" fill="{p['ink3']}">·</tspan><tspan class="jp" dx="10" font-size="20">天馬</tspan></text>
+  <path d="{brush_rule(360, 240, 390, 3.2)}" fill="{p['ink']}" opacity="0.8" filter="url(#rough)"/>
 </g>
 
 <g class="fade">
@@ -336,7 +334,7 @@ def main():
 
     ASSETS.mkdir(exist_ok=True)
     for theme in PALETTES:
-        (ASSETS / f"banner-{theme}.svg").write_text(banner(theme, tally), encoding="utf-8", newline="\n")
+        (ASSETS / f"banner-{theme}.svg").write_text(banner(theme), encoding="utf-8", newline="\n")
     (ASSETS / "seal.svg").write_text(seal_svg(), encoding="utf-8", newline="\n")
 
     readme = ROOT / "README.md"
