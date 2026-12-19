@@ -8,9 +8,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.138a6a50.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.ac3dec42.svg">
-    <img src="assets/banner-light.ac3dec42.svg" width="100%" alt="Dahmani Toumi (pegaSUS)">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.dbed6220.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.d4a37def.svg">
+    <img src="assets/banner-light.d4a37def.svg" width="100%" alt="pegaSUS · 天馬">
   </picture>
 </p>
 
