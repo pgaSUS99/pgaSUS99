@@ -9,6 +9,7 @@ the Dokkōdō, so the same input always produces the same bytes.
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import math
@@ -338,6 +339,13 @@ def main():
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
+
+    # Version image URLs by content hash: GitHub and browsers cache assets
+    # under the same URL, so a changed banner gets a new one.
+    def versioned(m):
+        digest = hashlib.sha256((ROOT / m.group(1)).read_bytes()).hexdigest()[:8]
+        return f"{m.group(1)}?v={digest}"
+    text = re.sub(r"(assets/(?:banner-(?:light|dark)|seal)\.svg)(?:\?v=[0-9a-f]+)?", versioned, text)
     new, hits = re.subn(r"(<!-- ledger:start -->\n).*?(<!-- ledger:end -->)",
                         lambda m: m.group(1) + ledger(cves, tally) + "\n" + m.group(2), text, flags=re.S)
     if hits != 1:
