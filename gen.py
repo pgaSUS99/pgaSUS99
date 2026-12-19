@@ -332,20 +332,25 @@ def main():
     cves = json.loads((ROOT / "cves.json").read_text(encoding="utf-8"))
     tally = {"total": len(cves), "severity": Counter(c["severity"] for c in cves)}
 
+    # Fingerprinted filenames (banner-dark.<sha256[:8]>.svg): GitHub caches repo
+    # images by path and its /raw/ redirect drops query strings, so a changed
+    # image needs a new name to show up straight away.
     ASSETS.mkdir(exist_ok=True)
-    for theme in PALETTES:
-        (ASSETS / f"banner-{theme}.svg").write_text(banner(theme), encoding="utf-8", newline="\n")
-    (ASSETS / "seal.svg").write_text(seal_svg(), encoding="utf-8", newline="\n")
+    drawn = {f"banner-{theme}": banner(theme) for theme in PALETTES}
+    drawn["seal"] = seal_svg()
+    names = {}
+    for stem, svg in drawn.items():
+        data = svg.encode("utf-8")
+        names[stem] = f"{stem}.{hashlib.sha256(data).hexdigest()[:8]}.svg"
+        for old in ASSETS.glob(f"{stem}*.svg"):
+            if re.fullmatch(rf"{stem}(\.[0-9a-f]{{8}})?\.svg", old.name) and old.name != names[stem]:
+                old.unlink()
+        (ASSETS / names[stem]).write_bytes(data)
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
-
-    # Version image URLs by content hash: GitHub and browsers cache assets
-    # under the same URL, so a changed banner gets a new one.
-    def versioned(m):
-        digest = hashlib.sha256((ROOT / m.group(1)).read_bytes()).hexdigest()[:8]
-        return f"{m.group(1)}?v={digest}"
-    text = re.sub(r"(assets/(?:banner-(?:light|dark)|seal)\.svg)(?:\?v=[0-9a-f]+)?", versioned, text)
+    text = re.sub(r"assets/(banner-light|banner-dark|seal)(?:\.[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?",
+                  lambda m: f"assets/{names[m.group(1)]}", text)
     new, hits = re.subn(r"(<!-- ledger:start -->\n).*?(<!-- ledger:end -->)",
                         lambda m: m.group(1) + ledger(cves, tally) + "\n" + m.group(2), text, flags=re.S)
     if hits != 1:

@@ -8,9 +8,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg?v=138a6a50">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg?v=ac3dec42">
-    <img src="assets/banner-light.svg?v=ac3dec42" width="100%" alt="Dahmani Toumi (pegaSUS)">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.138a6a50.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.ac3dec42.svg">
+    <img src="assets/banner-light.ac3dec42.svg" width="100%" alt="Dahmani Toumi (pegaSUS)">
   </picture>
 </p>
 
@@ -102,7 +102,7 @@ When I'm not reading someone else's code, I'm probably in a CTF or watching a ra
 <br>
 
 <p align="center">
-  <img src="assets/seal.svg?v=b9fc9d30" width="30" alt="天馬">
+  <img src="assets/seal.b9fc9d30.svg" width="30" alt="天馬">
 </p>
 <p align="center">
   <sub>ink, paper, one red · drawn by <a href="gen.py"><code>gen.py</code></a>, seed 1645 · no trackers, no widgets</sub>
