@@ -105,7 +105,23 @@ looking. Then I write the fix and send it upstream.
 | --- | --- |
 | **reading** | Vagabond · Berserk |
 | **hunting** | QUIC transport-parameter validation · JSON parser differentials across ports · integer arithmetic in TFLite kernels |
-| **toolbox** | `python` · `c` · `c++` · `go` · `javascript` · `java` |
+
+<p align="center">
+  <img src="https://img.shields.io/badge/-Python-0b0b0b?style=for-the-badge&logo=python&logoColor=c1121f" alt="Python">
+  <img src="https://img.shields.io/badge/-C-0b0b0b?style=for-the-badge&logo=c&logoColor=c1121f" alt="C">
+  <img src="https://img.shields.io/badge/-C%2B%2B-0b0b0b?style=for-the-badge&logo=cplusplus&logoColor=c1121f" alt="C++">
+  <img src="https://img.shields.io/badge/-Go-0b0b0b?style=for-the-badge&logo=go&logoColor=c1121f" alt="Go">
+  <img src="https://img.shields.io/badge/-JavaScript-0b0b0b?style=for-the-badge&logo=javascript&logoColor=c1121f" alt="JavaScript">
+  <img src="https://img.shields.io/badge/-Java-0b0b0b?style=for-the-badge&logo=openjdk&logoColor=c1121f" alt="Java">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg">
+    <img src="assets/divider-dark.svg" alt="" width="600">
+  </picture>
+</p>
 
 <p align="center">
   <sub><em>the only way out is through</em></sub>
