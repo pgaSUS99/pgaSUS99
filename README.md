@@ -14,15 +14,13 @@
   </picture>
 </p>
 
-I look for what the parser forgot:<br>
-the sibling check that was never written,<br>
-the input one port lets through<br>
-and the others turn away,<br>
-the number that wraps in the dark<br>
-where nobody is looking.
+Tall grass hides the path.<br>
+One gate was left unguarded.<br>
+I walk with the wind.
 
-Then I write the fix,<br>
-and send it upstream.
+No banner, no horn.<br>
+I mend the wall where it broke<br>
+and leave before dawn.
 
 When I'm not reading someone else's code, I'm probably in a CTF or watching a random anime.
 
