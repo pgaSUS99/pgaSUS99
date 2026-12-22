@@ -502,13 +502,13 @@ def ledger(cves, tally, names):
         "</p>",
         "",
         f"<sub>{tally['total']} CVEs: {' · '.join(parts)}. One drop per CVE, sized by score and numbered as below; "
-        "red is critical. Each ID opens its cve.org record, the link under it the advisory.</sub>",
+        "red is critical. Highest score first. Each ID opens its cve.org record, the link under it the advisory.</sub>",
         "",
         "| | CVE | target | finding | CVSS |",
         "| :-: | :-- | :-- | :-- | :-- |",
     ]
     number = numbering(cves)
-    for c in sorted(cves, key=lambda c: (c["published"], c["id"]), reverse=True):
+    for c in sorted(cves, key=lambda c: (c["cvss"], c["published"], c["id"]), reverse=True):
         cid = c["id"]
         idcell = f"[{cid}](https://www.cve.org/CVERecord?id={cid})"
         if c.get("shared"):
@@ -536,7 +536,7 @@ def ledger(cves, tally, names):
         "| CVE | affected | fixed in |",
         "| :-- | :-- | :-- |",
     ]
-    for c in sorted(cves, key=lambda c: (c["published"], c["id"]), reverse=True):
+    for c in sorted(cves, key=lambda c: (c["cvss"], c["published"], c["id"]), reverse=True):
         lines.append(f"| {c['id']} | {e(c['affected'])} | {e(c['fixed'])} |")
     lines += [
         "",
