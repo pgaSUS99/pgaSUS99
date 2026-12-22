@@ -20,7 +20,6 @@ I try the one beside it.<br>
 
 I send them the patch,<br>
 close the laptop, make coffee.<br>
-Works on their machine.
 
 When I'm not reading someone else's code, I'm probably in a CTF or watching a random anime.
 
