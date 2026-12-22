@@ -2,6 +2,7 @@
   {
     "id": "CVE-2025-52913",
     "published": "2025-08-08",
+    "advisory": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2025-0007",
     "target": "Mitel MiCollab",
     "component": "NuPoint Unified Messaging",
     "finding": "Path traversal",
@@ -14,6 +15,7 @@
   {
     "id": "CVE-2026-40797",
     "published": "2026-05-05",
+    "advisory": "https://patchstack.com/database/wordpress/plugin/webinar-ignition/vulnerability/wordpress-webinarignition-plugin-4-06-08-sql-injection-vulnerability",
     "target": "WebinarIgnition",
     "component": "WordPress plugin",
     "finding": "Blind SQL injection",
@@ -25,6 +27,7 @@
   {
     "id": "CVE-2026-39533",
     "published": "2026-06-15",
+    "advisory": "https://patchstack.com/database/wordpress/plugin/another-wordpress-classifieds-plugin/vulnerability/wordpress-awp-classifieds-plugin-4-4-4-broken-access-control-vulnerability",
     "target": "AWP Classifieds",
     "component": "WordPress plugin",
     "finding": "Broken access control",
@@ -36,6 +39,7 @@
   {
     "id": "CVE-2026-40767",
     "published": "2026-06-15",
+    "advisory": "https://patchstack.com/database/wordpress/plugin/wpforo/vulnerability/wordpress-wpforo-forum-plugin-3-0-2-broken-access-control-vulnerability",
     "target": "wpForo Forum",
     "component": "WordPress plugin",
     "finding": "Broken access control",
@@ -47,6 +51,7 @@
   {
     "id": "CVE-2026-27535",
     "published": "2026-08-13",
+    "advisory": "https://patchstack.com/database/wordpress/plugin/solace-extra/vulnerability/wordpress-solace-extra-plugin-1-6-0-broken-access-control-vulnerability",
     "target": "Solace Extra",
     "component": "WordPress plugin",
     "finding": "Broken access control",
@@ -58,6 +63,7 @@
   {
     "id": "CVE-2026-62035",
     "published": "2026-10-10",
+    "advisory": "https://patchstack.com/database/wordpress/plugin/upcasted-s3-offload/vulnerability/wordpress-aws-s3-for-wordpress-plugin-upcasted-plugin-3-1-0-broken-access-control-vulnerability",
     "target": "Upcasted AWS S3",
     "component": "WordPress plugin",
     "finding": "Broken access control",
@@ -69,6 +75,7 @@
   {
     "id": "CVE-2026-118513",
     "published": "2026-11-04",
+    "advisory": "https://github.com/symfony/symfony/security/advisories/GHSA-5w3m-mfwg-9f8r",
     "target": "Symfony",
     "component": "X509Authenticator",
     "finding": "X.509 auth bypass",
@@ -81,6 +88,7 @@
   {
     "id": "CVE-2026-124314",
     "published": "2026-11-07",
+    "advisory": "https://github.com/frappe/erpnext/security/advisories/GHSA-w264-5p9f-hfwm",
     "target": "Frappe ERPNext",
     "component": "CRM · get_open_activities",
     "finding": "Missing authorization",
@@ -93,6 +101,7 @@
   {
     "id": "CVE-2026-134387",
     "published": "2026-11-21",
+    "advisory": "https://github.com/frappe/erpnext/security/advisories/GHSA-6vch-gx2g-m2cv",
     "target": "Frappe ERPNext",
     "component": "Accounts · dashboard chart",
     "finding": "Missing authorization",
@@ -104,6 +113,7 @@
   {
     "id": "CVE-2026-134395",
     "published": "2026-11-21",
+    "advisory": "https://github.com/frappe/erpnext/security/advisories/GHSA-qrv3-vxh2-xx3g",
     "target": "Frappe ERPNext",
     "component": "Accounts · bank transactions",
     "finding": "Missing authorization",

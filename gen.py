@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Draws the ink banners and rewrites the CVE ledger in README.md.
+"""Draws the ink banners and timeline, and rewrites the generated parts of README.md.
 
     python gen.py
 
-Add a CVE to cves.json, run this, commit. Stdlib only, no network.
-Deterministic: the brush is seeded with 1645, the year Musashi wrote
-the Dokkōdō, so the same input always produces the same bytes.
+Add a CVE to cves.json, run this, commit. Stdlib only, no network. Deterministic: the
+brush is seeded with 1645, the year Musashi wrote the Dokkōdō, so the same
+input always produces the same bytes.
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import math
 import random
 import re
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -237,25 +238,216 @@ def banner(theme):
 """
 
 
-def seal_svg():
-    """Standalone seal for the footer; glyphs are cut out so it sits on either theme."""
-    red = PALETTES["light"]["red"]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 60" width="48" height="60" role="img" aria-labelledby="title">
-<title id="title">天馬 — tenma, the heavenly horse</title>
-<style>.jp {{ font-family: {JP}; }}</style>
+def brush_line(x0, x1, y, thick, seed):
+    """A long horizontal stroke, tapered at both ends."""
+    rng = random.Random(seed)
+    top, bot = [], []
+    for k in range(121):
+        t = k / 120
+        h = thick * math.sin(math.pi * t) ** 0.45 + 0.25
+        dy = math.sin(t * 7.3 + 1.1) * 0.7
+        xx = x0 + (x1 - x0) * t
+        top.append((xx, y + dy - h / 2 + rng.uniform(-0.12, 0.12)))
+        bot.append((xx, y + dy + h / 2 + rng.uniform(-0.12, 0.12)))
+    return poly(top + bot[::-1]) + " Z"
+
+
+def timeline(theme, cves, numbers):
+    """One ink drop per CVE along a brush line: size is the score, red is critical."""
+    p = PALETTES[theme]
+    days = sorted(date.fromisoformat(c["published"]) for c in cves)
+    start = (date(days[0].year, days[0].month, 1) - timedelta(days=1)).replace(day=1)
+    end = date(days[-1].year, 12, 31)
+    X0, X1, Y, STEP = 40, 960, 58, 25
+
+    def x(d):
+        return X0 + (X1 - X0) * (d - start).days / (end - start).days
+
+    ticks = []
+    d = start
+    while d <= end:
+        if d.month == 1 or d == start:
+            ticks.append(f'<line x1="{f(x(d))}" y1="{Y + 7}" x2="{f(x(d))}" y2="{Y + 17}" stroke="{p["ink3"]}" stroke-width="1"/>'
+                         f'<text x="{f(x(d) + 5)}" y="{Y + 31}" class="mono" font-size="11" fill="{p["ink3"]}">{d.year}</text>')
+        else:
+            ticks.append(f'<circle cx="{f(x(d))}" cy="{Y + 11}" r="1.1" fill="{p["ink3"]}" opacity="0.7"/>')
+        d = (d.replace(day=28) + timedelta(days=4)).replace(day=1)
+
+    placed, drops = [], []
+    for i, c in enumerate(sorted(cves, key=lambda c: (c["published"], c["id"]))):
+        cx, r = x(date.fromisoformat(c["published"])), 4.0 + 0.9 * c["cvss"]
+        for off in (0, -1, 1, -2, 2):
+            cy = Y + off * STEP
+            if all(math.hypot(cx - px, cy - py) > r + pr + 1.5 for px, py, pr in placed):
+                break
+        placed.append((cx, cy, r))
+        fill = p["red"] if c["severity"] == "critical" else p["ink"]
+        drops.append(
+            f'<g class="drop" style="animation-delay:{0.25 + i * 0.09:.2f}s">'
+            f'<title>{c["id"]} · {c["cvss"]:.1f} {c["severity"]} · {c["published"]}</title>'
+            f'<circle cx="{f(cx)}" cy="{f(cy)}" r="{r:.1f}" fill="{fill}" filter="url(#blot)"/>'
+            f'<text x="{f(cx)}" y="{f(cy + r * 0.36)}" text-anchor="middle" class="jp" font-size="{r * 1.02:.1f}" '
+            f'fill="{p["paper"]}">{kanji(numbers[c["id"]])}</text></g>')
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" width="1000" height="100" role="img" aria-labelledby="title">
+<title id="title">{len(cves)} CVEs, {days[0]:%b %Y} to {days[-1]:%b %Y}</title>
+<!-- drawn by gen.py, seed {SEED}. theme: {theme} -->
+<style>
+  .jp {{ font-family: {JP}; }}
+  .mono {{ font-family: {MONO}; }}
+  .drop {{ animation: drop .7s cubic-bezier(.3,1.4,.5,1) both; transform-box: fill-box; transform-origin: center; }}
+  @keyframes drop {{ from {{ opacity: 0; transform: scale(.4); }} to {{ opacity: 1; transform: scale(1); }} }}
+  @media (prefers-reduced-motion: reduce) {{ .drop {{ animation: none; }} }}
+</style>
 <defs>
-  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/>
+  <filter id="rough" x="-2%" y="-50%" width="104%" height="200%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/>
     <feDisplacementMap in="SourceGraphic" scale="2.4"/>
   </filter>
-  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="60">
-    <rect width="48" height="60" fill="#fff"/>
-    <rect x="7.2" y="7.2" width="33.6" height="45.6" rx="1.5" fill="none" stroke="#000" stroke-width="1.3"/>
-    <text x="24" y="27.5" text-anchor="middle" class="jp" font-size="17.5" font-weight="700" fill="#000">天</text>
-    <text x="24" y="48" text-anchor="middle" class="jp" font-size="17.5" font-weight="700" fill="#000">馬</text>
-  </mask>
+  <filter id="blot" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="13"/>
+    <feDisplacementMap in="SourceGraphic" scale="3.2"/>
+  </filter>
 </defs>
-<g filter="url(#rough)"><rect x="4" y="4" width="40" height="52" rx="3" fill="{red}" mask="url(#cut)"/></g>
+<path d="{brush_line(X0 - 14, X1 + 14, Y, 2.6, SEED + 2)}" fill="{p['ink']}" opacity="{0.6 if theme == 'light' else 0.45}" filter="url(#rough)"/>
+{"".join(ticks)}
+{"".join(drops)}
+</svg>
+"""
+
+
+def ridge(seed, base, amp, x0=10, x1=990):
+    """One mountain ridge as a list of points, rough but continuous."""
+    rng = random.Random(seed)
+    waves = [(amp / (k + 1) ** 1.15, (k + 1) * rng.uniform(0.7, 1.3), rng.uniform(0, 6.3)) for k in range(9)]
+    return [(x, base - abs(sum(a * math.sin(w * x / 150 + ph) for a, w, ph in waves)))
+            for x in range(x0, x1 + 1, 5)]
+
+
+# The wind in the reeds. Not random.
+REEDS = (133, 0x19b661cfefbb1dd92fb1dd7f93367939fd)
+
+
+def scene(theme):
+    """Closing scene: a planted sword on a hill, reeds, far mountains."""
+    p = PALETTES[theme]
+    rng = random.Random(SEED + 9)
+
+    hills = ""
+    for i, (base, amp, op) in enumerate([(150, 46, 0.16), (172, 34, 0.26)]):
+        pts = [(10, 215)] + ridge(SEED + 20 + i, base, amp) + [(990, 215)]
+        hills += f'<path d="{poly(pts)} Z" fill="url(#mist)" opacity="{op}"/>'
+
+    def ground(x):
+        return 206 - 20 * math.exp(-((x - 640) / 150) ** 2) + 1.5 * math.sin(x / 37)
+
+    earth = poly([(x, ground(x)) for x in range(10, 991, 10)] + [(990, 232), (10, 232)]) + " Z"
+
+    earth_fill = p["ink"] if theme == "light" else "#2b2723"
+
+    n, word = REEDS
+    reeds = []
+    for i in range(n):
+        x = 34 + i * 932 / (n - 1)
+        side = 1 if word >> (n - 1 - i) & 1 else -1
+        h, lean, y = rng.uniform(17, 36), side * rng.uniform(7, 12), ground(x) + 2
+        reeds.append(f'<path d="M{f(x)} {f(y)} q{f(lean * .1)} {f(-h * .65)} {f(lean)} {f(-h)}"/>')
+
+    # gusts: neighbouring reeds sway together, each clump a little later than the last
+    clumps = [reeds[i:i + 7] for i in range(0, n, 7)]
+    swaying = "".join(f'<g class="sway" style="animation-delay:{i * 0.28 - 9:.2f}s">{"".join(c)}</g>'
+                      for i, c in enumerate(clumps))
+
+    # petals fall by day, embers rise by night
+    drift = []
+    for i in range(6 if theme == "light" else 9):
+        x, t = rng.uniform(90, 800), rng.uniform(13, 20)
+        when = f'style="animation-duration:{t:.1f}s;animation-delay:{-t * rng.random():.1f}s"'
+        if theme == "light":
+            drift.append(f'<g transform="translate({f(x)} 20)"><path class="petal" {when} d="M0 0 Q5 -4.5 9.5 0 Q5 3.5 0 0 Z"/></g>')
+        else:
+            drift.append(f'<g transform="translate({f(x)} 205)"><circle class="ember" {when} r="{rng.uniform(1.1, 2.1):.1f}"/></g>')
+
+    if theme == "dark":
+        sun = (f'<circle cx="300" cy="88" r="40" fill="{p["red"]}" opacity="0.35" filter="url(#glow)"/>'
+               f'<circle cx="300" cy="88" r="34" fill="#060505" stroke="{p["red"]}" stroke-width="2.4" filter="url(#rough)"/>')
+    else:
+        sun = f'<circle cx="300" cy="88" r="34" fill="{p["red"]}" opacity="0.88" filter="url(#rough)"/>'
+
+    birds = "".join(f'<path d="M{x} {y} q{w * .5} {-w * .55} {w} 0 q{w * .5} {-w * .55} {w} 0"/>'
+                    for x, y, w in [(402, 62, 8), (430, 50, 6), (451, 66, 5)])
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" width="1000" height="240" role="img" aria-labelledby="title">
+<title id="title">A sword planted on a hill among reeds</title>
+<!-- drawn by gen.py, seed {SEED}. theme: {theme}. which way does the wind blow? -->
+<style>
+  .jp {{ font-family: {JP}; }}
+  .sway {{ transform-origin: 0 206px; animation: sway 5.5s ease-in-out infinite alternate; }}
+  .cloth {{ transform-origin: -2px -95px; animation: cloth 2.7s ease-in-out infinite alternate; }}
+  .petal, .ember {{ opacity: 0; animation: petal linear infinite; }}
+  .ember {{ animation-name: ember; }}
+  @keyframes sway {{ from {{ transform: skewX(3deg); }} to {{ transform: skewX(-8deg); }} }}
+  @keyframes cloth {{ from {{ transform: rotate(-7deg); }} to {{ transform: rotate(9deg) scaleX(1.08); }} }}
+  @keyframes petal {{
+    0% {{ opacity: 0; transform: translate(0,0) rotate(0deg); }} 12% {{ opacity: .85; }}
+    50% {{ transform: translate(75px,80px) rotate(190deg); }} 85% {{ opacity: .85; }}
+    100% {{ opacity: 0; transform: translate(130px,175px) rotate(330deg); }}
+  }}
+  @keyframes ember {{
+    0% {{ opacity: 0; transform: translate(0,0); }} 15% {{ opacity: .95; }} 45% {{ transform: translate(22px,-70px); }}
+    75% {{ opacity: .5; }} 100% {{ opacity: 0; transform: translate(50px,-165px); }}
+  }}
+  @media (prefers-reduced-motion: reduce) {{ .sway, .cloth, .petal, .ember {{ animation: none; }} }}
+</style>
+<defs>{defs(p)}
+  <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="{p['ink']}"/><stop offset="1" stop-color="{p['ink']}" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="sheet"><rect x="10" y="10" width="980" height="220"/></clipPath>
+</defs>
+<g filter="url(#edge)">
+  <rect x="10" y="10" width="980" height="220" fill="{p['paper']}"/>
+  <rect x="10" y="10" width="980" height="220" fill="{p['speck']}" opacity="{p['speck_op']}" filter="url(#fibre)"/>
+  <rect x="10" y="10" width="980" height="220" fill="{p['speck']}" opacity="{p['speck_op']}" filter="url(#grain)"/>
+  <g clip-path="url(#sheet)">{hills}<path d="{earth}" fill="{earth_fill}" opacity="0.9"/></g>
+</g>
+{sun}
+<g fill="none" stroke="{p['ink2']}" stroke-width="1.4" stroke-linecap="round">{birds}</g>
+<g transform="translate(640 190) rotate(7)" fill="{p['ink']}" filter="url(#rough)">
+  <path d="M-2.6 6 Q-5.5 -42 -2.4 -88 L2.4 -88 Q-0.4 -42 2.6 6 Z"/>
+  <rect x="-9" y="-92" width="18" height="4" rx="1.6"/>
+  <path d="M-2.6 -92 Q-2 -108 0.6 -122 L5.2 -121 Q2.8 -107 2.6 -92 Z"/>
+</g>
+<g transform="translate(640 190) rotate(7)">
+  <path class="cloth" d="M-2 -97 Q-17 -91 -22 -79 Q-24 -73 -30 -71 Q-20 -70 -17 -78 Q-12 -89 -1 -92 Z" fill="{p['red']}"/>
+</g>
+<g fill="none" stroke="{p['ink']}" stroke-width="1.5" stroke-linecap="round">{swaying}</g>
+<g fill="{p['red']}" clip-path="url(#sheet)">{"".join(drift)}</g>
+{seal_group(p, 912, 42, 0.8)}
+</svg>
+"""
+
+
+def heading(theme, jp, latin):
+    """A section title written with the brush."""
+    p = PALETTES[theme]
+    ink = p["ink"]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 76" width="420" height="76" role="img" aria-labelledby="title">
+<title id="title">{latin}</title>
+<!-- drawn by gen.py, seed {SEED}. theme: {theme} -->
+<style>
+  .jp {{ font-family: {JP}; }}
+  .serif {{ font-family: {SERIF}; }}
+</style>
+<defs><filter id="rough" x="-4%" y="-30%" width="108%" height="160%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="7"/>
+  <feDisplacementMap in="SourceGraphic" scale="2.2"/>
+</filter></defs>
+<g fill="{ink}" filter="url(#rough)">
+  <text x="2" y="46" class="jp" font-size="46" font-weight="700">{jp}</text>
+  <path d="{brush_rule(3, 65, 400, 5)}"/>
+</g>
+<text x="{len(jp) * 46 + 18}" y="45" class="serif" font-size="27" fill="{ink}">{latin}</text>
 </svg>
 """
 
@@ -279,23 +471,51 @@ def e(s: str) -> str:
     return html.escape(s, quote=False)
 
 
-def ledger(cves, tally):
+def advisory_link(url: str) -> str:
+    """Short label for a vendor/database advisory; the full ID goes in the hover title."""
+    if m := re.search(r"/advisories/(GHSA-[\w-]+)", url):
+        return f'[GHSA]({url} "{m.group(1)}")'
+    if m := re.search(r"(misa-\d{4}-\d+)", url):
+        return f'[MISA]({url} "{m.group(1).upper()}")'
+    if "patchstack.com" in url:
+        return f'[Patchstack]({url} "Patchstack database")'
+    return f"[advisory]({url})"
+
+
+def numbering(cves):
+    chrono = sorted(cves, key=lambda c: (c["published"], c["id"]))
+    return {c["id"]: i + 1 for i, c in enumerate(chrono)}
+
+
+def ledger(cves, tally, names):
     sev = tally["severity"]
     parts = [f"{sev[k]} {k}" for k in ("critical", "high", "medium", "low") if sev.get(k)]
+    days = sorted(c["published"] for c in cves)
     lines = [
-        f"<sub>{tally['total']} CVEs: {' · '.join(parts)}. Newest first; every ID opens its record on cve.org.</sub>",
+        '<p align="center">',
+        "  <picture>",
+        f'    <source media="(prefers-color-scheme: dark)" srcset="assets/{names["timeline-dark"]}">',
+        f'    <source media="(prefers-color-scheme: light)" srcset="assets/{names["timeline-light"]}">',
+        f'    <img src="assets/{names["timeline-light"]}" width="100%" '
+        f'alt="Timeline of {tally["total"]} CVEs, {days[0][:7]} to {days[-1][:7]}">',
+        "  </picture>",
+        "</p>",
+        "",
+        f"<sub>{tally['total']} CVEs: {' · '.join(parts)}. One drop per CVE, sized by score and numbered as below; "
+        "red is critical. Each ID opens its cve.org record, the link under it the advisory.</sub>",
         "",
         "| | CVE | target | finding | CVSS |",
         "| :-: | :-- | :-- | :-- | :-- |",
     ]
-    chrono = sorted(cves, key=lambda c: (c["published"], c["id"]))
-    number = {c["id"]: i + 1 for i, c in enumerate(chrono)}
+    number = numbering(cves)
     for c in sorted(cves, key=lambda c: (c["published"], c["id"]), reverse=True):
         cid = c["id"]
         idcell = f"[{cid}](https://www.cve.org/CVERecord?id={cid})"
         if c.get("shared"):
             idcell += "&nbsp;†"
         idcell += f"<br><sub>{c['published']}"
+        if c.get("advisory"):
+            idcell += f" · {advisory_link(c['advisory'])}"
         if c.get("poc"):
             idcell += f" · [PoC]({c['poc']})"
         idcell += "</sub>"
@@ -328,6 +548,26 @@ def ledger(cves, tally):
     return "\n".join(lines)
 
 
+def pattern(cves):
+    """What the ledger has in common, counted rather than claimed."""
+    words = "zero one two three four five six seven eight nine ten".split()
+
+    def say(n):
+        return words[n] if n < len(words) else str(n)
+    access = sum(c["finding"] in ("Missing authorization", "Broken access control") for c in cves)
+    preauth = sum(c["access"] == "unauthenticated" for c in cves)
+    return (f"{say(access).capitalize()} of these {say(len(cves))} are the same cut: an access check that was missing "
+            f"or didn't hold. {say(preauth).capitalize()} needed no login at all.")
+
+
+def replace_block(text, name, body):
+    new, hits = re.subn(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)",
+                        lambda m: m.group(1) + body + "\n" + m.group(2), text, flags=re.S)
+    if hits != 1:
+        raise SystemExit(f"README.md needs exactly one <!-- {name}:start --> ... <!-- {name}:end --> block")
+    return new
+
+
 def main():
     cves = json.loads((ROOT / "cves.json").read_text(encoding="utf-8"))
     tally = {"total": len(cves), "severity": Counter(c["severity"] for c in cves)}
@@ -337,7 +577,9 @@ def main():
     # image needs a new name to show up straight away.
     ASSETS.mkdir(exist_ok=True)
     drawn = {f"banner-{theme}": banner(theme) for theme in PALETTES}
-    drawn["seal"] = seal_svg()
+    drawn.update({f"timeline-{theme}": timeline(theme, cves, numbering(cves)) for theme in PALETTES})
+    drawn.update({f"scene-{theme}": scene(theme) for theme in PALETTES})
+    drawn.update({f"record-{theme}": heading(theme, "戦績", "Record") for theme in PALETTES})
     names = {}
     for stem, svg in drawn.items():
         data = svg.encode("utf-8")
@@ -349,14 +591,12 @@ def main():
 
     readme = ROOT / "README.md"
     text = readme.read_text(encoding="utf-8")
-    text = re.sub(r"assets/(banner-light|banner-dark|seal)(?:\.[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?",
+    text = re.sub(r"assets/(banner-light|banner-dark|scene-light|scene-dark|record-light|record-dark)(?:\.[0-9a-f]{8})?\.svg(?:\?v=[0-9a-f]+)?",
                   lambda m: f"assets/{names[m.group(1)]}", text)
-    new, hits = re.subn(r"(<!-- ledger:start -->\n).*?(<!-- ledger:end -->)",
-                        lambda m: m.group(1) + ledger(cves, tally) + "\n" + m.group(2), text, flags=re.S)
-    if hits != 1:
-        raise SystemExit("README.md needs exactly one <!-- ledger:start --> ... <!-- ledger:end --> block")
-    readme.write_text(new, encoding="utf-8", newline="\n")
-    print(f"drew 2 banners + seal, ledger of {tally['total']} CVEs written")
+    text = replace_block(text, "ledger", ledger(cves, tally, names))
+    text = replace_block(text, "pattern", pattern(cves))
+    readme.write_text(text, encoding="utf-8", newline="\n")
+    print(f"drew banners, timeline and scene; ledger of {tally['total']} CVEs written")
 
 
 if __name__ == "__main__":
