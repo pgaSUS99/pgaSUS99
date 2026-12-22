@@ -14,9 +14,15 @@
   </picture>
 </p>
 
-I look for what the parser forgot: the sibling check that never got written, the same input
-accepted by one port and rejected by the others, the arithmetic that wraps where nobody is
-looking. Then I write the fix and send it upstream.
+I look for what the parser forgot:<br>
+the sibling check that was never written,<br>
+the input one port lets through<br>
+and the others turn away,<br>
+the number that wraps in the dark<br>
+where nobody is looking.
+
+Then I write the fix,<br>
+and send it upstream.
 
 When I'm not reading someone else's code, I'm probably in a CTF or watching a random anime.
 
